@@ -72,18 +72,7 @@ python -m uvicorn app.main:app --port 8001
 http://127.0.0.1:8000/
 ```
 
-接口文档：
 
-```text
-http://127.0.0.1:8000/docs
-```
-
-管理员账号：
-
-```text
-admin
-admin123
-```
 
 ## Celery 异步评测
 
@@ -134,13 +123,3 @@ docker compose up --build
 - `GET /submissions/{submission_id}`: 查询评测结果
 - `GET /leaderboard`: 排行榜
 
-## 简历写法
-
-CodeJudge 在线代码评测平台 | FastAPI、SQLAlchemy、SQLite/PostgreSQL、Redis、Celery、Docker
-
-- 基于 FastAPI 开发在线代码评测平台，支持用户注册登录、题目管理、代码提交、自动评测、提交记录和排行榜。
-- 使用 SQLAlchemy 设计用户、题目、测试用例、提交记录等核心数据表，并通过 JWT 实现普通用户与管理员权限控制。
-- 实现代码评测状态流转，支持 Accepted、Wrong Answer、Runtime Error、Time Limit Exceeded 等结果。
-- 使用 Redis 实现用户提交限流，并预留 Celery 异步评测能力，降低提交接口与评测逻辑耦合。
-- 提供完整前端演示页面和 Swagger API 文档，支持普通用户刷题流程与管理员题目 CRUD。
-- 使用 Docker Compose 编排 FastAPI、PostgreSQL、Redis、Celery Worker，支持项目一键部署。
