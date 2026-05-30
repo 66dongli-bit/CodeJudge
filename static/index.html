@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CodeJudge</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main id="authView" class="auth-screen">
+      <section class="auth-card">
+        <div class="auth-brand">
+          <div class="brand-mark">CJ</div>
+          <div>
+            <h1>CodeJudge</h1>
+            <p>在线代码评测平台</p>
+          </div>
+          <div class="auth-kpis" aria-hidden="true">
+            <span>Python 3</span>
+            <span>OJ</span>
+            <span>FastAPI</span>
+          </div>
+        </div>
+
+        <div class="auth-form-panel">
+          <div class="auth-tabs">
+            <button id="showLoginBtn" class="tab-button active" type="button">登录</button>
+            <button id="showRegisterBtn" class="tab-button" type="button">注册账号</button>
+          </div>
+
+          <form id="loginForm" class="form-grid">
+            <label>
+              用户名
+              <input id="username" autocomplete="username" value="admin" />
+            </label>
+            <label>
+              密码
+              <span class="password-field">
+                <input id="password" type="password" autocomplete="current-password" value="admin123" />
+                <button class="password-toggle" type="button" data-target="password">显示</button>
+              </span>
+            </label>
+            <button class="primary-button" type="submit">登录并进入题目</button>
+          </form>
+
+          <form id="registerForm" class="form-grid hidden">
+            <label>
+              用户名
+              <input id="registerUsername" autocomplete="username" value="user1" />
+            </label>
+            <label>
+              邮箱
+              <input id="registerEmail" autocomplete="email" value="user1@example.com" />
+            </label>
+            <label>
+              密码
+              <span class="password-field">
+                <input id="registerPassword" type="password" autocomplete="new-password" value="123456" />
+                <button class="password-toggle" type="button" data-target="registerPassword">显示</button>
+              </span>
+            </label>
+            <button class="secondary-button" type="submit">创建普通用户</button>
+          </form>
+
+          <p id="authMessage" class="message"></p>
+        </div>
+      </section>
+    </main>
+
+    <header id="appTopbar" class="topbar hidden">
+      <div>
+        <h1>CodeJudge</h1>
+        <p>题目大厅 · Python 3</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="userBadge" class="user-badge">未登录</span>
+        <button id="logoutBtn" class="ghost-button" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <main id="appView" class="workspace hidden">
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-title">
+            <h2>题目</h2>
+            <button id="refreshProblemsBtn" class="icon-button" type="button" title="刷新题目">刷新</button>
+          </div>
+          <div class="progress-grid">
+            <div class="progress-card">
+              <span>题目总数</span>
+              <strong id="totalProblems">0</strong>
+            </div>
+            <div class="progress-card">
+              <span>已通过</span>
+              <strong id="solvedProblems">0</strong>
+            </div>
+            <div class="progress-card">
+              <span>提交次数</span>
+              <strong id="submissionCount">0</strong>
+            </div>
+          </div>
+          <div class="problem-filters">
+            <input id="problemSearch" placeholder="搜索题目或标签" />
+            <div class="difficulty-tabs">
+              <button class="filter-button active" type="button" data-difficulty="All">全部</button>
+              <button class="filter-button" type="button" data-difficulty="Easy">Easy</button>
+              <button class="filter-button" type="button" data-difficulty="Medium">Medium</button>
+              <button class="filter-button" type="button" data-difficulty="Hard">Hard</button>
+            </div>
+          </div>
+          <div id="problemList" class="problem-list"></div>
+        </section>
+
+        <section id="createProblemPanel" class="panel create-panel hidden">
+          <div class="panel-title">
+            <h2>题目管理</h2>
+          </div>
+          <form id="problemForm" class="form-grid">
+            <label>
+              标题
+              <input id="problemTitle" value="两数之和" />
+            </label>
+            <div class="two-columns">
+              <label>
+                难度
+                <select id="problemDifficulty">
+                  <option>Easy</option>
+                  <option>Medium</option>
+                  <option>Hard</option>
+                </select>
+              </label>
+              <label>
+                时间限制
+                <input id="problemTimeLimit" type="number" min="1" max="10" value="3" />
+              </label>
+            </div>
+            <label>
+              标签
+              <input id="problemTags" value="basic,math" />
+            </label>
+            <label>
+              描述
+              <textarea id="problemDescription" rows="3">输入两个整数，输出它们的和。</textarea>
+            </label>
+            <div class="two-columns">
+              <label>
+                输入
+                <textarea id="caseInput" rows="3">1 2</textarea>
+              </label>
+              <label>
+                输出
+                <textarea id="caseOutput" rows="3">3</textarea>
+              </label>
+            </div>
+            <div class="admin-actions">
+              <button class="secondary-button" type="submit">创建题目</button>
+              <button id="updateProblemBtn" class="ghost-button" type="button">更新当前题目</button>
+              <button id="deleteProblemBtn" class="danger-button" type="button">删除当前题目</button>
+            </div>
+          </form>
+          <p id="problemMessage" class="message"></p>
+        </section>
+      </aside>
+
+      <section class="main-panel">
+        <div class="problem-header">
+          <div>
+            <span id="difficultyBadge" class="difficulty">Easy</span>
+            <h2 id="currentProblemTitle">请选择题目</h2>
+            <p id="currentProblemMeta" class="problem-meta">选择题目后显示标签和时间限制。</p>
+          </div>
+          <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">API 文档</a>
+        </div>
+
+        <article class="problem-detail">
+          <p id="currentProblemDescription">左侧选择题目后，可以在这里提交 Python 代码。</p>
+          <div id="testCasePreview" class="test-case-preview"></div>
+        </article>
+
+        <section class="judge-area">
+          <div class="section-title">
+            <div>
+              <h2>代码提交</h2>
+              <p class="section-subtitle">当前仅支持 Python 3，切换题目不会清空代码。</p>
+            </div>
+            <span id="submitStatus" class="status-pill">等待提交</span>
+          </div>
+          <textarea id="codeInput" class="code-input" spellcheck="false"># 请在这里编写你的 Python 代码</textarea>
+          <div class="submit-row">
+            <button id="submitBtn" class="primary-button" type="button">提交评测</button>
+            <button id="resetCodeBtn" class="ghost-button" type="button">重置代码</button>
+          </div>
+          <pre id="resultBox" class="result-box">评测结果会显示在这里。</pre>
+        </section>
+
+        <section class="bottom-grid">
+          <div class="panel inline-panel">
+            <div class="panel-title">
+              <h2>我的提交</h2>
+              <button id="refreshSubmissionsBtn" class="icon-button" type="button" title="刷新提交">刷新</button>
+            </div>
+            <div id="submissionList" class="compact-list"></div>
+          </div>
+
+          <div class="panel inline-panel">
+            <div class="panel-title">
+              <h2>排行榜</h2>
+              <button id="refreshLeaderboardBtn" class="icon-button" type="button" title="刷新排行">刷新</button>
+            </div>
+            <div id="leaderboardList" class="compact-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
